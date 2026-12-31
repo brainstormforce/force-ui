@@ -48,22 +48,6 @@ jobs:
                     -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
                     ./ ${{ secrets.PRODUCTION_USER }}@${{ secrets.PRODUCTION_HOST }}:${{ secrets.PRODUCTION_PATH }}/
 
-            - name: Restart PM2 process
-              run: |
-                  ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
-                    ${{ secrets.PRODUCTION_USER }}@${{ secrets.PRODUCTION_HOST }} << 'EOF'
-                  cd ${{ secrets.PRODUCTION_PATH }}
-                  echo "🔄 Restarting PM2 storybook process..."
-                  pm2 restart storybook
-                  echo "✅ PM2 process restarted successfully"
-                  echo ""
-                  echo "📊 PM2 Status:"
-                  pm2 list
-                  echo ""
-                  echo "📁 Deployed to: $(pwd)"
-                  echo "📅 Deployment time: $(date)"
-                  EOF
-
             - name: Cleanup SSH key
               if: always()
               run: rm -f ~/.ssh/deploy_key
